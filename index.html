@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Deals Marketplace - Find Amazing Offers</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="main-header">
+        <div class="top-nav">
+            <div class="container">
+                <div class="nav-left">
+                    <div class="logo">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>BestDeals</span>
+                    </div>
+                    <div class="deliver-to">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <span class="deliver-label">Deliver to</span>
+                            <span class="location">Your Location</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="search-container">
+                    <select class="search-select">
+                        <option>All</option>
+                        <option>Electronics</option>
+                        <option>Clothing</option>
+                        <option>Home & Garden</option>
+                        <option>Sports</option>
+                        <option>Books</option>
+                    </select>
+                    <input type="text" class="search-input" placeholder="Search for the best deals..." id="searchInput">
+                    <button class="search-button" onclick="searchProducts()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                
+                <div class="nav-right">
+                    <div class="nav-item">
+                        <span class="nav-line-1">Hello, Sign in</span>
+                        <span class="nav-line-2">Account & Lists</span>
+                    </div>
+                    <div class="nav-item">
+                        <span class="nav-line-1">Returns</span>
+                        <span class="nav-line-2">& Orders</span>
+                    </div>
+                    <div class="nav-item cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                        <span>Cart</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Secondary Navigation -->
+        <nav class="secondary-nav">
+            <div class="container">
+                <ul class="nav-menu">
+                    <li class="menu-item">
+                        <i class="fas fa-bars"></i> All
+                    </li>
+                    <li class="menu-item">Today's Deals</li>
+                    <li class="menu-item">Customer Service</li>
+                    <li class="menu-item">Best Sellers</li>
+                    <li class="menu-item">New Releases</li>
+                    <li class="menu-item">Electronics</li>
+                    <li class="menu-item">Fashion</li>
+                    <li class="menu-item">Home & Kitchen</li>
+                    <li class="menu-item">Sports & Outdoors</li>
+                    <li class="menu-item special-deal">
+                        <i class="fas fa-fire"></i> Hot Deals
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <div class="banner-slider">
+            <div class="banner-slide active">
+                <div class="banner-content">
+                    <h1>Mega Deals Week</h1>
+                    <p>Up to 70% off on selected items</p>
+                    <button class="cta-button">Shop Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Cards -->
+    <section class="category-section container">
+        <h2>Shop by Category</h2>
+        <div class="category-grid">
+            <div class="category-card" onclick="filterByCategory('electronics')">
+                <i class="fas fa-laptop"></i>
+                <h3>Electronics</h3>
+                <p>Laptops, Phones & More</p>
+            </div>
+            <div class="category-card" onclick="filterByCategory('fashion')">
+                <i class="fas fa-tshirt"></i>
+                <h3>Fashion</h3>
+                <p>Clothing & Accessories</p>
+            </div>
+            <div class="category-card" onclick="filterByCategory('home')">
+                <i class="fas fa-home"></i>
+                <h3>Home & Garden</h3>
+                <p>Furniture & Decor</p>
+            </div>
+            <div class="category-card" onclick="filterByCategory('sports')">
+                <i class="fas fa-football-ball"></i>
+                <h3>Sports</h3>
+                <p>Equipment & Apparel</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flash Deals Section -->
+    <section class="flash-deals container">
+        <div class="section-header">
+            <h2><i class="fas fa-bolt"></i> Lightning Deals</h2>
+            <a href="#" class="see-all">See all deals</a>
+        </div>
+        <div class="deals-timer">
+            <span>Ends in: </span>
+            <span class="timer" id="dealsTimer">12:34:56</span>
+        </div>
+        <div class="products-grid" id="flashDeals">
+            <!-- Flash deal products will be loaded here -->
+        </div>
+    </section>
+
+    <!-- Main Products Section -->
+    <section class="products-section container">
+        <div class="section-header">
+            <h2>Best Offers from Top Retailers</h2>
+            <div class="filter-options">
+                <select class="sort-select" onchange="sortProducts(this.value)">
+                    <option value="featured">Featured</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="discount">Biggest Discount</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be dynamically loaded here -->
+        </div>
+        
+        <div class="load-more">
+            <button class="load-more-btn" onclick="loadMoreProducts()">Load More Products</button>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h3>Never Miss a Deal!</h3>
+                <p>Subscribe to get exclusive offers and deal alerts</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address">
+                    <button>Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-top">
+            <button class="back-to-top" onclick="scrollToTop()">Back to top</button>
+        </div>
+        
+        <div class="footer-middle">
+            <div class="container">
+                <div class="footer-columns">
+                    <div class="footer-column">
+                        <h4>Get to Know Us</h4>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Press Releases</a></li>
+                            <li><a href="#">Our Partners</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Connect with Us</h4>
+                        <ul>
+                            <li><a href="#">Facebook</a></li>
+                            <li><a href="#">Twitter</a></li>
+                            <li><a href="#">Instagram</a></li>
+                            <li><a href="#">YouTube</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Make Money with Us</h4>
+                        <ul>
+                            <li><a href="#">Become an Affiliate</a></li>
+                            <li><a href="#">Advertise Your Products</a></li>
+                            <li><a href="#">Partner Program</a></li>
+                            <li><a href="#">Host an Event</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Let Us Help You</h4>
+                        <ul>
+                            <li><a href="#">Your Account</a></li>
+                            <li><a href="#">Returns Centre</a></li>
+                            <li><a href="#">Purchase Protection</a></li>
+                            <li><a href="#">Help</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-logo">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>BestDeals</span>
+                </div>
+                <p>&copy; 2024 BestDeals Marketplace. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
